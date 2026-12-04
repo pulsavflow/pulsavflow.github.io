@@ -1,0 +1,47 @@
+
+---
+import { SITE } from 'astrowind:config';
+import { getHomePermalink } from '~/utils/permalinks';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="relative border-t border-gray-200 dark:border-slate-800 not-prose">
+  <div
+    class="dark:bg-dark pointer-events-none absolute inset-0"
+    aria-hidden="true"
+  ></div>
+
+  <div
+    class="relative mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-4 sm:flex-row sm:px-6"
+  >
+    <!-- Project name on the left -->
+    <a
+      class="font-semibold text-gray-700 transition hover:text-blue-700 dark:text-gray-300 dark:hover:text-white"
+      href={getHomePermalink()}
+    >
+      {SITE?.name}
+    </a>
+
+    <!-- Legal links and copyright on the right -->
+    <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
+      <a
+        href="/imprint"
+        class="text-gray-500 transition hover:text-gray-800 hover:underline dark:text-gray-400 dark:hover:text-white"
+      >
+        Imprint
+      </a>
+
+      <a
+        href="/privacy"
+        class="text-gray-500 transition hover:text-gray-800 hover:underline dark:text-gray-400 dark:hover:text-white"
+      >
+        Privacy Policy
+      </a>
+
+      <span class="text-gray-500 dark:text-gray-400">
+        © {currentYear} {SITE?.name}
+      </span>
+    </div>
+  </div>
+</footer>

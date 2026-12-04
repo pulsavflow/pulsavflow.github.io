@@ -1,0 +1,73 @@
+site:
+  name: 'Medtech Material Measurements'
+  site: 'https://pulsavflow.pages.dev'
+  base: '/'
+  trailingSlash: false
+
+  # Add your Google Search Console verification token here later.
+  # googleSiteVerificationId: 'YOUR_VERIFICATION_TOKEN'
+
+# Default SEO metadata
+metadata:
+  title:
+    default: 'Medical Device Testing'
+    template: '%s | Medtech Material Measurements'
+
+  description: 'Medtech Material Measurements offers ISO 10993 cytotoxicity and cell viability testing, pharmaceutical flow testing and the self-developed PulsAVFlow vascular model.'
+
+  robots:
+    index: true
+    follow: true
+
+  openGraph:
+    site_name: 'Medtech Material Measurements'
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+
+i18n:
+  language: en
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+    postsPerPage: 8
+
+    post:
+      isEnabled: true
+      permalink: '/%slug%' # Variables: %slug%, %year%, %month%, %day%, %hour%, %minute%, %second%, %category%
+      robots:
+        index: true
+
+    list:
+      isEnabled: true
+      pathname: 'blog' # Blog main path, you can change this to "articles" (/articles)
+      robots:
+        index: true
+
+    category:
+      isEnabled: true
+      pathname: 'category' # Category main path /category/some-category, you can change this to "group" (/group/some-category)
+      robots:
+        index: true
+
+    tag:
+      isEnabled: true
+      pathname: 'tag' # Tag main path /tag/some-tag, you can change this to "topics" (/topics/some-category)
+      robots:
+        index: false
+
+    isRelatedPostsEnabled: true
+    relatedPostsCount: 4
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null # or "G-XXXXXXXXXX"
+
+ui:
+  theme: "light:only"

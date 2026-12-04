@@ -1,0 +1,182 @@
+---
+import Logo from '~/components/Logo.astro';
+import ToggleMenu from '~/components/common/ToggleMenu.astro';
+
+import { getHomePermalink} from '~/utils/permalinks';
+import type { CallToAction } from '~/types';
+
+interface Link {
+  text?: string;
+  href?: string;
+  ariaLabel?: string;
+  icon?: string;
+}
+
+interface MenuLink extends Link {
+  links?: Array<MenuLink>;
+}
+
+export interface Props {
+  id?: string;
+  // Kept for compatibility with the existing layout configuration.
+  // The navigation below is intentionally made of homepage section anchors.
+  links?: Array<MenuLink>;
+  actions?: Array<CallToAction>;
+  isSticky?: boolean;
+  isDark?: boolean;
+  isFullWidth?: boolean;
+  showToggleTheme?: boolean;
+  showRssFeed?: boolean;
+  position?: string;
+}
+
+const {
+  id = 'header',
+  links = [],
+  isSticky = true,
+  isDark = false,
+  isFullWidth = false,
+  showToggleTheme = false,
+  showRssFeed = false,
+  position = 'center',
+} = Astro.props;
+
+const home = getHomePermalink();
+const anchorLinks = [
+  { text: 'Services', href: `${home}#services` },
+  { text: 'PulsAVFlow', href: `${home}#model` },
+  { text: 'Standards', href: `${home}#standards` },
+  { text: 'Contact', href: `${home}#contact` },
+];
+
+const persistKey = `header-${Array.from(
+  JSON.stringify({ anchorLinks, isSticky, isDark, isFullWidth, showToggleTheme, showRssFeed, position, links })
+)
+  .reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0, 7)
+  .toString(36)}`;
+---
+
+<aw-header transition:persist={persistKey}>
+  <header
+    class:list={[
+      { dark: isDark },
+      'sticky top-0 z-50 mx-auto w-full border-b border-gray-200/50 bg-white/90 backdrop-blur-md transition-[background-color,backdrop-filter] ease-in-out dark:bg-gray-950/90',
+    ]}
+    {...id ? { id } : {}}
+  >
+    <div class="absolute inset-0"></div>
+    <div
+      class:list={[
+        'relative text-default py-3 px-3 lg:px-6 mx-auto w-full',
+        {
+          'lg:flex lg:justify-between': position !== 'center',
+        },
+        {
+          'lg:grid lg:grid-cols-[auto_1fr_auto] lg:items-center': position === 'center',
+        },
+        {
+          'max-w-7xl': !isFullWidth,
+        },
+      ]}
+    >
+      <div class:list={[{ 'mr-auto rtl:mr-0 rtl:ml-auto': position === 'right' }, 'flex justify-between lg:ml-23']}>
+        <a class="flex items-center" href={home} aria-label="Go to homepage">
+          <Logo />
+        </a>
+        <div class="flex items-center lg:hidden">
+          <ToggleMenu />
+        </div>
+      </div>
+
+      <nav
+        class="items-center w-full lg:w-auto hidden lg:flex lg:mx-5 text-default overflow-y-auto overflow-x-hidden lg:overflow-visible lg:justify-self-end"
+        aria-label="Main navigation"
+      >
+        <ul class="flex flex-col lg:flex-row lg:self-center w-full lg:w-auto text-xl lg:text-[0.9375rem] tracking-[0.01rem] font-medium lg:justify-center">
+          {anchorLinks.map(({ text, href }) => (
+            <li>
+              <a
+                class="hover:text-link dark:hover:text-white px-4 py-3 flex items-center whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                href={href}
+              >
+                {text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div
+        class:list={[
+          { 'ml-auto rtl:ml-0 rtl:mr-auto': position === 'left' },
+          'hidden lg:self-center lg:flex items-center lg:mb-0 fixed w-full lg:w-auto lg:static justify-end left-0 rtl:left-auto rtl:right-0 bottom-0 p-3 lg:p-0 lg:justify-self-end',
+        ]}
+      >
+
+      </div>
+    </div>
+  </header>
+</aw-header>
+
+<style>
+  aw-header {
+    display: contents;
+  }
+</style>
+
+<script>
+  class AwHeader extends HTMLElement {
+    private mql?: MediaQueryList;
+    private onMqlChange?: () => void;
+
+    connectedCallback() {
+      const header = this.querySelector<HTMLElement>('#header');
+      const toggle = this.querySelector<HTMLElement>('[data-aw-toggle-menu]');
+      const nav = this.querySelector<HTMLElement>('#header nav');
+      const lastChild = this.querySelector<HTMLElement>('#header > div > div:last-child');
+
+      const closeMenu = () => {
+        toggle?.classList.remove('expanded');
+        toggle?.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('overflow-hidden');
+        header?.classList.remove('h-screen', 'expanded', 'bg-page');
+        nav?.classList.add('hidden');
+        lastChild?.classList.add('hidden');
+      };
+
+      toggle?.addEventListener('click', () => {
+        const expanded = toggle.classList.toggle('expanded');
+        toggle.setAttribute('aria-expanded', String(expanded));
+        document.body.classList.toggle('overflow-hidden');
+        header?.classList.toggle('h-screen');
+        header?.classList.toggle('expanded');
+        header?.classList.toggle('bg-page');
+        nav?.classList.toggle('hidden');
+        lastChild?.classList.toggle('hidden');
+      });
+
+      // Close the mobile menu after selecting an anchor.
+      nav?.addEventListener('click', closeMenu);
+
+      this.mql = window.matchMedia('(max-width: 1023px)');
+      this.onMqlChange = () => closeMenu();
+      this.mql.addEventListener('change', this.onMqlChange);
+
+      document.documentElement.classList.add('motion-safe:scroll-smooth');
+    }
+
+    disconnectedCallback() {
+      if (this.mql && this.onMqlChange) {
+        this.mql.removeEventListener('change', this.onMqlChange);
+      }
+    }
+  }
+
+  if (!customElements.get('aw-header')) {
+    customElements.define('aw-header', AwHeader);
+  }
+</script>
+
+
+
+

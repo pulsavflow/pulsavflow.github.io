@@ -1,0 +1,15 @@
+---
+import { SITE } from 'astrowind:config';
+---
+
+<a
+  href="/"
+  class="flex items-center"
+  aria-label={`${SITE?.name} – Home`}
+>
+  <img
+    src="/images/Medtech_Logo_Header_transp.png"
+    alt={SITE?.name ?? 'Medtech Material Measurements Demo'}
+    class="h-15 w-auto -translate-x-13"
+  />
+</a>
