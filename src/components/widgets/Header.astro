@@ -2,7 +2,7 @@
 import Logo from '~/components/Logo.astro';
 import ToggleMenu from '~/components/common/ToggleMenu.astro';
 
-import { getHomePermalink} from '~/utils/permalinks';
+import { getHomePermalink } from '~/utils/permalinks';
 import type { CallToAction } from '~/types';
 
 interface Link {
@@ -92,17 +92,21 @@ const persistKey = `header-${Array.from(
         class="items-center w-full lg:w-auto hidden lg:flex lg:mx-5 text-default overflow-y-auto overflow-x-hidden lg:overflow-visible lg:justify-self-end"
         aria-label="Main navigation"
       >
-        <ul class="flex flex-col lg:flex-row lg:self-center w-full lg:w-auto text-xl lg:text-[0.9375rem] tracking-[0.01rem] font-medium lg:justify-center">
-          {anchorLinks.map(({ text, href }) => (
-            <li>
-              <a
-                class="hover:text-link dark:hover:text-white px-4 py-3 flex items-center whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-                href={href}
-              >
-                {text}
-              </a>
-            </li>
-          ))}
+        <ul
+          class="flex flex-col lg:flex-row lg:self-center w-full lg:w-auto text-xl lg:text-[0.9375rem] tracking-[0.01rem] font-medium lg:justify-center"
+        >
+          {
+            anchorLinks.map(({ text, href }) => (
+              <li>
+                <a
+                  class="hover:text-link dark:hover:text-white px-4 py-3 flex items-center whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                  href={href}
+                >
+                  {text}
+                </a>
+              </li>
+            ))
+          }
         </ul>
       </nav>
 
@@ -112,7 +116,6 @@ const persistKey = `header-${Array.from(
           'hidden lg:self-center lg:flex items-center lg:mb-0 fixed w-full lg:w-auto lg:static justify-end left-0 rtl:left-auto rtl:right-0 bottom-0 p-3 lg:p-0 lg:justify-self-end',
         ]}
       >
-
       </div>
     </div>
   </header>
@@ -176,7 +179,3 @@ const persistKey = `header-${Array.from(
     customElements.define('aw-header', AwHeader);
   }
 </script>
-
-
-
-

@@ -27,7 +27,6 @@ metadata:
         height: 628
     type: website
 
-
 i18n:
   language: en
   textDirection: ltr
@@ -70,4 +69,4 @@ analytics:
       id: null # or "G-XXXXXXXXXX"
 
 ui:
-  theme: "light:only"
+  theme: 'light:only'
