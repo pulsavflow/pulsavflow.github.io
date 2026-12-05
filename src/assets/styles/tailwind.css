@@ -86,13 +86,52 @@
   box-shadow: none;
 }
 
+/* Compact dropdown navigation on mobile */
 #header.expanded nav {
-  position: fixed;
-  top: 70px;
+  position: absolute;
+  top: 100%;
   left: 0;
   right: 0;
-  bottom: 70px !important;
-  padding: 0 5px;
+  bottom: auto !important;
+  z-index: 60;
+
+  display: block;
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 0.75rem 1rem 1rem;
+  background: rgb(255 255 255 / 98%);
+  border-top: 1px solid rgb(229 231 235);
+  border-bottom: 1px solid rgb(229 231 235);
+  border-radius: 0 0 1rem 1rem;
+  box-shadow: 0 16px 32px rgb(15 23 42 / 12%);
+}
+
+#header.expanded nav ul {
+  gap: 0.25rem;
+}
+
+#header.expanded nav a {
+  border-radius: 0.65rem;
+  padding: 0.85rem 1rem;
+  transition: background-color 150ms ease;
+}
+
+#header.expanded nav a:hover {
+  background: rgb(241 245 249);
+}
+
+/* Dark mode */
+.dark #header.expanded nav,
+#header.expanded.dark nav {
+  background: rgb(3 7 18 / 98%);
+  border-color: rgb(55 65 81);
+}
+
+.dark #header.expanded nav a:hover,
+#header.expanded.dark nav a:hover {
+  background: rgb(30 41 59);
 }
 
 .dropdown:focus .dropdown-menu,
