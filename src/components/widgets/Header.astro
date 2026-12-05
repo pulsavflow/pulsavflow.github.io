@@ -79,10 +79,14 @@ const persistKey = `header-${Array.from(
         },
       ]}
     >
-      <div class:list={[{ 'mr-auto rtl:mr-0 rtl:ml-auto': position === 'right' }, 'flex justify-between lg:ml-36']}>
-        <a class="flex min-w-0 items-center" href={home} aria-label="Go to homepage">
-          <Logo />
-        </a>
+      <div
+        class:list={[
+          { 'mr-auto rtl:mr-0 rtl:ml-auto': position === 'right' },
+          'flex min-w-0 items-center justify-between gap-2 lg:ml-36',
+        ]}
+      >
+        <Logo />
+
         <div class="flex shrink-0 items-center lg:hidden">
           <ToggleMenu />
         </div>
@@ -138,20 +142,20 @@ const persistKey = `header-${Array.from(
       const nav = this.querySelector<HTMLElement>('#header nav');
 
       const closeMenu = () => {
-        toggle?.classList.remove('expanded');
-        toggle?.setAttribute('aria-expanded', 'false');
-        header?.classList.remove('expanded');
-        nav?.classList.add('hidden');
-      };
+      toggle?.classList.remove('expanded');
+      toggle?.setAttribute('aria-expanded', 'false');
+      header?.classList.remove('expanded');
+      nav?.classList.add('hidden');
+    };
 
-      toggle?.addEventListener('click', () => {
-        const expanded = !toggle?.classList.contains('expanded');
+    toggle?.addEventListener('click', () => {
+      const expanded = !toggle?.classList.contains('expanded');
 
-        toggle?.classList.toggle('expanded', expanded);
-        toggle?.setAttribute('aria-expanded', String(expanded));
-        header?.classList.toggle('expanded', expanded);
-        nav?.classList.toggle('hidden', !expanded);
-      });
+      toggle?.classList.toggle('expanded', expanded);
+      toggle?.setAttribute('aria-expanded', String(expanded));
+      header?.classList.toggle('expanded', expanded);
+      nav?.classList.toggle('hidden', !expanded);
+    });
 
       // Close the mobile menu after selecting an anchor.
       nav?.addEventListener('click', closeMenu);

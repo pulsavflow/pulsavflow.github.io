@@ -2,10 +2,14 @@
 import { SITE } from 'astrowind:config';
 ---
 
-<a href="/" class="h-10 w-auto max-w-[calc(100vw-5rem)] object-contain sm:h-12 lg:h-15 lg:max-w-none lg:-translate-x-13" aria-label={`${SITE?.name} – Home`}>
+<a
+  href="/"
+  class="flex min-w-0 max-w-[calc(100vw-6rem)] items-center lg:max-w-none"
+  aria-label={`${SITE?.name ?? 'Medtech Material Measurements'} – Home`}
+>
   <img
     src="/images/Medtech_Logo_Header_transp.png"
-    alt={SITE?.name ?? 'Medtech Material Measurements Demo'}
-    class="h-15 w-auto -translate-x-13"
+    alt={SITE?.name ?? 'Medtech Material Measurements'}
+    class="block h-auto max-h-9 w-auto max-w-full object-contain sm:max-h-10 lg:h-15 lg:max-h-none lg:max-w-none lg:-translate-x-13"
   />
 </a>
