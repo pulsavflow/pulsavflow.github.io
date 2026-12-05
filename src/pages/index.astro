@@ -40,8 +40,9 @@ const metadata = {
         </h1>
 
         <p class="mb-4 max-w-3xl text-base leading-relaxed text-slate-200 sm:text-lg">
-          Our in-house services include cytotoxicity testing, artificial blood clot preparation and pharmaceutical
-          testing under different flow conditions. We also develop and manufacture the PulsAVFlow model.
+          Our in-house services include cytotoxicity testing, artificial clot preparation and pharmaceutical testing.
+          With PulsAVFlow, we provide a vascular model that recreates adjustable cardiovascular flow conditions
+          for controlled and reproducible testing of medical devices and medicines.
         </p>
 
         <div class="flex flex-wrap gap-2">
@@ -83,9 +84,10 @@ const metadata = {
 
         <article class="rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-3 dark:border-gray-700 dark:bg-gray-900">
           <p class="mb-1 text-xs font-semibold uppercase tracking-wider text-blue-700 sm:text-sm">02 · Models</p>
-          <h3 class="mb-1 text-lg font-semibold leading-snug sm:text-xl">Flow models & blood clots</h3>
+          <h3 class="mb-1 text-lg font-semibold leading-snug sm:text-xl">PulsAVFlow vascular model</h3>
           <p class="mb-4 max-w-3xl text-base leading-relaxed text-gray-600 dark:text-gray-200 sm:text-lg">
-            Preparation of artificial blood clots and circulation of cancer or blood cells in the PulsAVFlow model.
+            Simulates adjustable vascular pressure and flow for testing vascular prostheses and catheters.
+            We also prepare artificial blood clots and can circulate blood or cancer cells.
           </p>
         </article>
 
@@ -93,7 +95,7 @@ const metadata = {
           <p class="mb-1 text-xs font-semibold uppercase tracking-wider text-blue-700 sm:text-sm">03 · Medicines</p>
           <h3 class="mb-1 text-lg font-semibold leading-snug sm:text-xl">Pharmaceutical testing</h3>
           <p class="mb-4 max-w-3xl text-base leading-relaxed text-gray-600 dark:text-gray-200 sm:text-lg">
-            Investigating medicines under different blood-flow conditions.
+            Testing intravenous medicines, thrombolytics and drug-coated catheters under controlled blood-flow conditions.
           </p>
         </article>
       </div>
@@ -338,6 +340,7 @@ const metadata = {
         <video
           class="aspect-video h-auto w-full"
           loop
+          autoplay
           controls
           playsinline
           preload="metadata"
@@ -466,6 +469,17 @@ const metadata = {
       cursor: zoom-in;
       line-height: 0;
       scroll-snap-align: start;
+    }
+    .pulsavflow-gallery,
+    .pulsavflow-gallery-trigger {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .pulsavflow-gallery:focus:not(:focus-visible),
+    .pulsavflow-gallery-trigger:focus:not(:focus-visible) {
+      outline: none;
     }
 
     .pulsavflow-gallery-trigger:focus-visible {
